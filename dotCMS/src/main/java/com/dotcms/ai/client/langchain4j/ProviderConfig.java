@@ -18,7 +18,7 @@ import java.util.List;
  *
  * <p>Common fields (all providers):
  * <ul>
- *   <li>{@code provider} – identifier: {@code openai}, {@code azure_openai}, {@code bedrock}, {@code vertex_ai}, {@code anthropic}, {@code openrouter}, {@code google_ai}</li>
+ *   <li>{@code provider} – identifier: {@code openai}, {@code azure_openai}, {@code bedrock}, {@code vertex_ai}, {@code anthropic}, {@code openrouter}, {@code google_ai}, {@code aimlapi}</li>
  *   <li>{@code model} – model name or ID</li>
  *   <li>{@code maxTokens} – max output tokens</li>
  *   <li>{@code temperature} – sampling temperature (0.0–2.0)</li>
@@ -67,6 +67,15 @@ import java.util.List;
  *       {@code openai/text-embedding-3-small}</li>
  *   <li>{@code dimensions} – embedding vector size (embeddings only)</li>
  *   <li>{@code endpoint} – optional override of the default base URL ({@code https://openrouter.ai/api/v1})</li>
+ * </ul>
+ *
+ * <p>AI/ML API (chat and embeddings; image not supported):
+ * <ul>
+ *   <li>{@code apiKey} – AI/ML API key</li>
+ *   <li>{@code model} – namespaced model ID, e.g. {@code openai/gpt-4o-mini}, {@code anthropic/claude-sonnet-4},
+ *       {@code openai/text-embedding-3-small}</li>
+ *   <li>{@code dimensions} – embedding vector size (embeddings only)</li>
+ *   <li>{@code endpoint} – optional override of the default base URL ({@code https://api.aimlapi.com/v1})</li>
  * </ul>
  *
  * <p>Google AI (Gemini API / AI Studio — chat, embeddings and image):

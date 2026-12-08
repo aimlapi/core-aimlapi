@@ -23,13 +23,14 @@ import static org.junit.Assert.assertTrue;
 public class ProviderMetadataTest {
 
     @Test
-    public void test_listProviderMetadata_returnsAllSevenProviders() {
+    public void test_listProviderMetadata_returnsAllEightProviders() {
         final List<ProviderMetadata> metadata = LangChain4jModelFactory.listProviderMetadata();
         final Set<String> providers = metadata.stream()
                 .map(ProviderMetadata::provider)
                 .collect(Collectors.toSet());
-        assertEquals(7, metadata.size());
-        assertEquals(Set.of("openai", "azure_openai", "bedrock", "vertex_ai", "anthropic", "openrouter", "google_ai"),
+        assertEquals(8, metadata.size());
+        assertEquals(Set.of("openai", "azure_openai", "bedrock", "vertex_ai", "anthropic", "openrouter", "google_ai",
+                        "aimlapi"),
                 providers);
     }
 
@@ -48,6 +49,8 @@ public class ProviderMetadataTest {
                 byProvider.get("openrouter").supportedCapabilities());
         assertEquals(Set.of(Capability.CHAT, Capability.EMBEDDINGS, Capability.IMAGE),
                 byProvider.get("google_ai").supportedCapabilities());
+        assertEquals(Set.of(Capability.CHAT, Capability.EMBEDDINGS),
+                byProvider.get("aimlapi").supportedCapabilities());
     }
 
     @Test
@@ -69,9 +72,10 @@ public class ProviderMetadataTest {
         assertThrows(UnsupportedOperationException.class, () -> strategyFor("anthropic").configFields(Capability.EMBEDDINGS));
         assertThrows(UnsupportedOperationException.class, () -> strategyFor("anthropic").configFields(Capability.IMAGE));
         assertThrows(UnsupportedOperationException.class, () -> strategyFor("openrouter").configFields(Capability.IMAGE));
+        assertThrows(UnsupportedOperationException.class, () -> strategyFor("aimlapi").configFields(Capability.IMAGE));
     }
 
-    // ── Declared-required-field cross-checks (chat capability, common to all 7 providers) ──────
+    // ── Declared-required-field cross-checks (chat capability, common to all 8 providers) ──────
 
     @Test
     public void test_openai_chatRequiredFields_missingApiKey_throws() {
@@ -200,6 +204,18 @@ public class ProviderMetadataTest {
     public void test_googleAi_chatRequiredFields_missingModel_throws() {
         assertMissingRequiredFieldBreaksChatBuild("google_ai",
                 ImmutableProviderConfig.builder().provider("google_ai").apiKey("test-key"), "model");
+    }
+
+    @Test
+    public void test_aimlApi_chatRequiredFields_missingModel_throws() {
+        assertMissingRequiredFieldBreaksChatBuild("aimlapi",
+                ImmutableProviderConfig.builder().provider("aimlapi").apiKey("test-key"), "model");
+    }
+
+    @Test
+    public void test_aimlApi_chatRequiredFields_missingApiKey_throws() {
+        assertMissingRequiredFieldBreaksChatBuild("aimlapi",
+                ImmutableProviderConfig.builder().provider("aimlapi").model("openai/gpt-4o-mini"), "apiKey");
     }
 
     // ── Helpers ───────────────────────────────────────────────────────────────

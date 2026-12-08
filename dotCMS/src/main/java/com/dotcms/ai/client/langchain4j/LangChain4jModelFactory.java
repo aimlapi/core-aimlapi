@@ -17,9 +17,9 @@ import java.util.stream.Collectors;
  * To add a new provider, create a class that implements {@link ModelProviderStrategy}
  * and add an instance to {@link #STRATEGIES}. No other class needs to change.
  *
- * <p>Supported providers: {@code openai}, {@code azure_openai}, {@code bedrock}, {@code vertex_ai}, {@code anthropic}, {@code openrouter}, {@code google_ai}
- * <p>Note: {@code vertex_ai} and {@code anthropic} support chat only; {@code openrouter} supports chat and
- * embeddings; {@code google_ai} supports chat, embeddings and image.
+ * <p>Supported providers: {@code openai}, {@code azure_openai}, {@code bedrock}, {@code vertex_ai}, {@code anthropic}, {@code openrouter}, {@code google_ai}, {@code aimlapi}
+ * <p>Note: {@code vertex_ai} and {@code anthropic} support chat only; {@code openrouter} and {@code aimlapi}
+ * support chat and embeddings; {@code google_ai} supports chat, embeddings and image.
  */
 public class LangChain4jModelFactory {
 
@@ -30,7 +30,8 @@ public class LangChain4jModelFactory {
             new VertexAiModelProviderStrategy(),
             new AnthropicModelProviderStrategy(),
             new OpenRouterModelProviderStrategy(),
-            new GoogleAiGeminiModelProviderStrategy()
+            new GoogleAiGeminiModelProviderStrategy(),
+            new AimlApiModelProviderStrategy()
     );
 
     private LangChain4jModelFactory() {}

@@ -61,7 +61,8 @@ export const PROVIDER_DISPLAY_NAMES: Record<string, string> = {
     bedrock: 'Amazon Bedrock',
     vertex_ai: 'Vertex AI',
     anthropic: 'Anthropic',
-    openrouter: 'OpenRouter'
+    openrouter: 'OpenRouter',
+    aimlapi: 'AI/ML API'
 };
 
 /** Fixed visual ordering for the currently-known providers; unknown providers sort last. */
@@ -72,7 +73,8 @@ export const PROVIDER_ORDER = [
     'bedrock',
     'vertex_ai',
     'anthropic',
-    'openrouter'
+    'openrouter',
+    'aimlapi'
 ];
 
 /**
